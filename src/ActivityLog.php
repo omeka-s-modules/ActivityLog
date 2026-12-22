@@ -38,7 +38,7 @@ class ActivityLog
             $conn->insert('activity_log_event', [
                 'timestamp' => microtime(true),
                 'user_id' => $user ? $user->getId() : null,
-                'ip' => $_SERVER['REMOTE_ADDR'],
+                'ip' => $_SERVER['REMOTE_ADDR'] ?? null,
                 'event' => $eventEntity->getEvent(),
                 'resource' => $eventEntity->getResource(),
                 'resource_identifier' => $eventEntity->getResourceIdentifier(),

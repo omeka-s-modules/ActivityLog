@@ -163,7 +163,7 @@ class EventFilterForm extends Form
         $resultSet = $conn->executeQuery($sql);
         $valueOptions = [];
         foreach ($resultSet->fetchAllAssociative() as $resource) {
-            $valueOptions[$resource['resource']] = sprintf('%s (%s)', $resource['resource'], $resource['count']);
+            $valueOptions[$resource['resource'] ?? ''] = sprintf('%s (%s)', $resource['resource'], $resource['count']);
         }
         return $valueOptions;
     }
