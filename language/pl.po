@@ -1,0 +1,233 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+# 
+# Translators:
+# Tomasz Sopylo <tomasz@sopylo.pl>, 2026
+# 
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-22 13:04-0500\n"
+"PO-Revision-Date: 2025-07-07 16:34+0000\n"
+"Last-Translator: Tomasz Sopylo <tomasz@sopylo.pl>, 2026\n"
+"Language-Team: Polish (https://app.transifex.com/omeka/teams/14184/pl/)\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: pl\n"
+"Plural-Forms: nplurals=4; plural=(n==1 ? 0 : (n%10>=2 && n%10<=4) && (n%100<12 || n%100>14) ? 1 : n!=1 && (n%10>=0 && n%10<=1) || (n%10>=5 && n%10<=9) || (n%100>=12 && n%100<=14) ? 2 : 3);\n"
+
+#: Module.php:88
+msgid "Delete events before"
+msgstr "Usuń wydarzenia przed"
+
+#: Module.php:89
+msgid ""
+"The events database table may get very large over time. This may eventually "
+"have an impact on the performance of your website. Use this form to reduce "
+"the size of the table by deleting events before a certain date."
+msgstr ""
+"Tabela bazy danych zdarzeń może z czasem stać się bardzo duża. Może to w "
+"końcu wpłynąć na wydajność Twojej strony internetowej. Użyj tego formularza,"
+" aby zmniejszyć rozmiar tabeli, usuwając zdarzenia sprzed określonej daty."
+
+#: Module.php:90
+msgid "yyyy-mm-dd"
+msgstr "rrrr-mm-dd"
+
+#: Module.php:109
+#, php-format
+msgid "%s Activity Log events were successfully deleted."
+msgstr "Wydarzenia dziennika aktywności %s zostały pomyślnie usunięte."
+
+#: Module.php:381
+msgid "Logged in"
+msgstr "Zalogowany"
+
+#: Module.php:395
+msgid "Logged out"
+msgstr "Wylogowano"
+
+#: Module.php:417
+#, php-format
+msgid "Created a \"%s\" resource"
+msgstr "Utworzono zasób \"%s\""
+
+#: Module.php:419
+#, php-format
+msgid "Updated a \"%s\" resource"
+msgstr "Zaktualizowano zasób \"%s\""
+
+#: Module.php:421
+#, php-format
+msgid "Deleted a \"%s\" resource"
+msgstr "Usunięto zasób \"%s\""
+
+#: Module.php:423 Module.php:517
+msgid "Source: API"
+msgstr "Źródło: API"
+
+#: Module.php:443 Module.php:484
+msgid "View resource"
+msgstr "Zobacz zasób"
+
+#: Module.php:445
+msgid "Resource unviewable"
+msgstr "Zasób niedostępny do wyświetlenia"
+
+#: Module.php:448 Module.php:486
+msgid "Resource not found"
+msgstr "Zasób nie został znaleziony"
+
+#: Module.php:472
+#, php-format
+msgid "Persisted a \"%s\" entity"
+msgstr "Zachowano encję \"%s\""
+
+#: Module.php:474
+#, php-format
+msgid "Updated a \"%s\" entity"
+msgstr "Zaktualizowano encję \"%s\""
+
+#: Module.php:476
+#, php-format
+msgid "Removed a \"%s\" entity"
+msgstr "Usunięto encję \"%s\""
+
+#: Module.php:478
+msgid "Source: Doctrine"
+msgstr "Źródło: Doktryna"
+
+#: Module.php:511
+#, php-format
+msgid "Batch created \"%s\" resources"
+msgstr "Zasoby \"%s\" zostały utworzone w partii"
+
+#: Module.php:513
+#, php-format
+msgid "Batch updated \"%s\" resources"
+msgstr "Zaktualizowano wsadowo zasoby \"%s\""
+
+#: Module.php:515
+#, php-format
+msgid "Batch deleted \"%s\" resources"
+msgstr "Partia usuniętych zasobów \"%s\""
+
+#: Module.php:540
+#, php-format
+msgid "Inserted a \"%s\" setting"
+msgstr "Wprowadzono ustawienie \"%s\""
+
+#: Module.php:542
+#, php-format
+msgid "Updated a \"%s\" setting"
+msgstr "Zaktualizowano ustawienie \"%s\""
+
+#: Module.php:544
+#, php-format
+msgid "Deleted a \"%s\" setting"
+msgstr "Usunięto ustawienie \"%s\""
+
+#: Module.php:546
+msgid "Source: Connection"
+msgstr "Źródło: Połączenie"
+
+#: src/Api/Representation/ActivityLogEventRepresentation.php:105
+msgid "View event data"
+msgstr "Wyświetl dane wydarzenia"
+
+#: view/activity-log/admin/event/browse.phtml:9
+msgid "Events"
+msgstr "Wydarzenia"
+
+#: view/activity-log/admin/event/browse.phtml:9
+msgid "Activity Log"
+msgstr "Dziennik aktywności"
+
+#: view/activity-log/admin/event/browse.phtml:22
+msgid "Messages"
+msgstr "Wiadomości"
+
+#: view/activity-log/admin/event/browse.phtml:25
+msgid "IP"
+msgstr "IP"
+
+#: view/activity-log/admin/event/browse.phtml:26
+msgid "Event name"
+msgstr "Nazwa wydarzenia"
+
+#: view/activity-log/admin/event/browse.phtml:70
+msgid "Filter events"
+msgstr "Filtruj wydarzenia"
+
+#: view/activity-log/admin/event/browse.phtml:76
+msgid "Resource filters"
+msgstr "Filtry zasobów"
+
+#: view/activity-log/admin/event/browse.phtml:85
+msgid "User filters"
+msgstr "Filtry użytkownika"
+
+#: view/activity-log/admin/event/browse.phtml:95
+msgid "Date filters"
+msgstr "Filtry daty"
+
+#: view/activity-log/admin/event/browse.phtml:102
+msgid "Apply filters"
+msgstr "Zastosuj filtry"
+
+#: view/activity-log/admin/event/browse.phtml:103
+msgid "Clear filters"
+msgstr "Wyczyść filtry"
+
+#: view/activity-log/admin/event/browse.phtml:112
+msgid "No events found."
+msgstr "Nie znaleziono żadnych wydarzeń."
+
+#: view/activity-log/admin/event/show-data.phtml:4
+msgid "Data"
+msgstr "Data"
+
+#: src/Form/EventFilterForm.php:22
+msgid "Enter an ID"
+msgstr "Wprowadź identyfikator"
+
+#: src/Form/EventFilterForm.php:30
+msgid "Select an event by name"
+msgstr "Wybierz wydarzenie według nazwy"
+
+#: src/Form/EventFilterForm.php:39
+msgid "Select a resource"
+msgstr "Wybierz zasób"
+
+#: src/Form/EventFilterForm.php:50
+msgid "Enter a resource ID"
+msgstr "Wprowadź identyfikator zasobu"
+
+#: src/Form/EventFilterForm.php:58
+msgid "Select a user"
+msgstr "Wybierz użytkownika"
+
+#: src/Form/EventFilterForm.php:66
+msgid "User role"
+msgstr "Rola użytkownika"
+
+#: src/Form/EventFilterForm.php:67
+msgid "Select a user role"
+msgstr "Wybierz rolę użytkownika"
+
+#: src/Form/EventFilterForm.php:78
+msgid "Enter an IP"
+msgstr "Wprowadź adres IP"
+
+#: src/Form/EventFilterForm.php:85
+msgid "From"
+msgstr "Z Od"
+
+#: src/Form/EventFilterForm.php:92
+msgid "Before"
+msgstr "Przed"

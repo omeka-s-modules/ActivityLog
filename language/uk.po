@@ -1,0 +1,233 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+# 
+# Translators:
+# Volodimir, 2026
+# 
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-22 13:04-0500\n"
+"PO-Revision-Date: 2025-07-07 16:34+0000\n"
+"Last-Translator: Volodimir, 2026\n"
+"Language-Team: Ukrainian (https://app.transifex.com/omeka/teams/14184/uk/)\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: uk\n"
+"Plural-Forms: nplurals=4; plural=(n % 1 == 0 && n % 10 == 1 && n % 100 != 11 ? 0 : n % 1 == 0 && n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? 1 : n % 1 == 0 && (n % 10 ==0 || (n % 10 >=5 && n % 10 <=9) || (n % 100 >=11 && n % 100 <=14 )) ? 2: 3);\n"
+
+#: Module.php:88
+msgid "Delete events before"
+msgstr "Видалити події до"
+
+#: Module.php:89
+msgid ""
+"The events database table may get very large over time. This may eventually "
+"have an impact on the performance of your website. Use this form to reduce "
+"the size of the table by deleting events before a certain date."
+msgstr ""
+"Таблиця бази даних подій з часом може стати дуже великою. Це може врешті-"
+"решт вплинути на продуктивність вашого веб-сайту. Скористайтеся цією формою,"
+" щоб зменшити розмір таблиці, видаливши події до певної дати."
+
+#: Module.php:90
+msgid "yyyy-mm-dd"
+msgstr ""
+
+#: Module.php:109
+#, php-format
+msgid "%s Activity Log events were successfully deleted."
+msgstr "%s Події журналу активності успішно видалено."
+
+#: Module.php:381
+msgid "Logged in"
+msgstr "Увійшли в систему"
+
+#: Module.php:395
+msgid "Logged out"
+msgstr "Вийшов з системи"
+
+#: Module.php:417
+#, php-format
+msgid "Created a \"%s\" resource"
+msgstr "Ресурс \"%s\" створено"
+
+#: Module.php:419
+#, php-format
+msgid "Updated a \"%s\" resource"
+msgstr "Ресурс \"%s\" оновлено"
+
+#: Module.php:421
+#, php-format
+msgid "Deleted a \"%s\" resource"
+msgstr "Ресурс \"%s\" видалено"
+
+#: Module.php:423 Module.php:517
+msgid "Source: API"
+msgstr "Джерело: API"
+
+#: Module.php:443 Module.php:484
+msgid "View resource"
+msgstr "Переглянути ресурс"
+
+#: Module.php:445
+msgid "Resource unviewable"
+msgstr ""
+
+#: Module.php:448 Module.php:486
+msgid "Resource not found"
+msgstr "Ресурс не знайдено"
+
+#: Module.php:472
+#, php-format
+msgid "Persisted a \"%s\" entity"
+msgstr "Об'єкт \"%s\" збережено"
+
+#: Module.php:474
+#, php-format
+msgid "Updated a \"%s\" entity"
+msgstr "Об'єкт \"%s\" оновлено"
+
+#: Module.php:476
+#, php-format
+msgid "Removed a \"%s\" entity"
+msgstr "Об'єкт \"%s\" видалено"
+
+#: Module.php:478
+msgid "Source: Doctrine"
+msgstr "Джерело: Доктрина"
+
+#: Module.php:511
+#, php-format
+msgid "Batch created \"%s\" resources"
+msgstr "Ресурси \"%s\" пакетно створено"
+
+#: Module.php:513
+#, php-format
+msgid "Batch updated \"%s\" resources"
+msgstr "Ресурси \"%s\" пакетно оновлено"
+
+#: Module.php:515
+#, php-format
+msgid "Batch deleted \"%s\" resources"
+msgstr "Ресурси \"%s\" пакетно видалено"
+
+#: Module.php:540
+#, php-format
+msgid "Inserted a \"%s\" setting"
+msgstr "Налаштування \"%s\" встановлено"
+
+#: Module.php:542
+#, php-format
+msgid "Updated a \"%s\" setting"
+msgstr "Налаштування \"%s\" оновлено"
+
+#: Module.php:544
+#, php-format
+msgid "Deleted a \"%s\" setting"
+msgstr "Налаштування \"%s\" видалено"
+
+#: Module.php:546
+msgid "Source: Connection"
+msgstr "Джерело: З'єднання"
+
+#: src/Api/Representation/ActivityLogEventRepresentation.php:105
+msgid "View event data"
+msgstr "Переглянути дані події"
+
+#: view/activity-log/admin/event/browse.phtml:9
+msgid "Events"
+msgstr "Подія"
+
+#: view/activity-log/admin/event/browse.phtml:9
+msgid "Activity Log"
+msgstr "Журнал Активності"
+
+#: view/activity-log/admin/event/browse.phtml:22
+msgid "Messages"
+msgstr "Повідомлення"
+
+#: view/activity-log/admin/event/browse.phtml:25
+msgid "IP"
+msgstr ""
+
+#: view/activity-log/admin/event/browse.phtml:26
+msgid "Event name"
+msgstr "Назва події"
+
+#: view/activity-log/admin/event/browse.phtml:70
+msgid "Filter events"
+msgstr "Фільтр подій"
+
+#: view/activity-log/admin/event/browse.phtml:76
+msgid "Resource filters"
+msgstr "Фільтри ресурсів"
+
+#: view/activity-log/admin/event/browse.phtml:85
+msgid "User filters"
+msgstr "Фільтри користувачів"
+
+#: view/activity-log/admin/event/browse.phtml:95
+msgid "Date filters"
+msgstr "Фільтри дати"
+
+#: view/activity-log/admin/event/browse.phtml:102
+msgid "Apply filters"
+msgstr "Застосувати фільтри"
+
+#: view/activity-log/admin/event/browse.phtml:103
+msgid "Clear filters"
+msgstr "Очистити фільтри"
+
+#: view/activity-log/admin/event/browse.phtml:112
+msgid "No events found."
+msgstr "Подій не знайдено."
+
+#: view/activity-log/admin/event/show-data.phtml:4
+msgid "Data"
+msgstr "Дані"
+
+#: src/Form/EventFilterForm.php:22
+msgid "Enter an ID"
+msgstr "Введіть ID"
+
+#: src/Form/EventFilterForm.php:30
+msgid "Select an event by name"
+msgstr "Виберіть подію за назвою"
+
+#: src/Form/EventFilterForm.php:39
+msgid "Select a resource"
+msgstr "Виберіть ресурс"
+
+#: src/Form/EventFilterForm.php:50
+msgid "Enter a resource ID"
+msgstr "Введіть ID ресурсу"
+
+#: src/Form/EventFilterForm.php:58
+msgid "Select a user"
+msgstr "Виберіть користувача"
+
+#: src/Form/EventFilterForm.php:66
+msgid "User role"
+msgstr "Роль користувача"
+
+#: src/Form/EventFilterForm.php:67
+msgid "Select a user role"
+msgstr "Виберіть роль користувача"
+
+#: src/Form/EventFilterForm.php:78
+msgid "Enter an IP"
+msgstr "Введіть IP"
+
+#: src/Form/EventFilterForm.php:85
+msgid "From"
+msgstr "З"
+
+#: src/Form/EventFilterForm.php:92
+msgid "Before"
+msgstr "До"

@@ -4,16 +4,16 @@
 # FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 # 
 # Translators:
-# Giorgio Comai <g@giorgiocomai.eu>, 2025
+# Giorgio Comai <g@giorgiocomai.eu>, 2026
 # 
 #, fuzzy
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-09-19 11:05-0400\n"
+"POT-Creation-Date: 2026-12-22 13:04-0500\n"
 "PO-Revision-Date: 2025-07-07 16:34+0000\n"
-"Last-Translator: Giorgio Comai <g@giorgiocomai.eu>, 2025\n"
+"Last-Translator: Giorgio Comai <g@giorgiocomai.eu>, 2026\n"
 "Language-Team: Italian (https://app.transifex.com/omeka/teams/14184/it/)\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -21,11 +21,11 @@ msgstr ""
 "Language: it\n"
 "Plural-Forms: nplurals=3; plural=n == 1 ? 0 : n != 0 && n % 1000000 == 0 ? 1 : 2;\n"
 
-#: Module.php:45
+#: Module.php:88
 msgid "Delete events before"
 msgstr "Elimina eventi antecedenti"
 
-#: Module.php:46
+#: Module.php:89
 msgid ""
 "The events database table may get very large over time. This may eventually "
 "have an impact on the performance of your website. Use this form to reduce "
@@ -36,108 +36,108 @@ msgstr ""
 " tuo sito. Usa questo modulo per ridurre le dimensioni della tabella "
 "eliminando gli eventi registrati prima di una certa data."
 
-#: Module.php:47
+#: Module.php:90
 msgid "yyyy-mm-dd"
 msgstr "aaaa-mm-gg"
 
-#: Module.php:66
+#: Module.php:109
 #, php-format
 msgid "%s Activity Log events were successfully deleted."
 msgstr "%sEventi del log attività eliminati correttamente."
 
-#: Module.php:333
+#: Module.php:381
 msgid "Logged in"
 msgstr "Accesso effettuato"
 
-#: Module.php:347
+#: Module.php:395
 msgid "Logged out"
 msgstr "Uscito"
 
-#: Module.php:369
+#: Module.php:417
 #, php-format
 msgid "Created a \"%s\" resource"
 msgstr "Creata una risorsa \"%s\""
 
-#: Module.php:371
+#: Module.php:419
 #, php-format
 msgid "Updated a \"%s\" resource"
 msgstr "Aggiornata una risorsa \"%s\""
 
-#: Module.php:373
+#: Module.php:421
 #, php-format
 msgid "Deleted a \"%s\" resource"
 msgstr "Eliminata una risorsa \"%s\""
 
-#: Module.php:375 Module.php:459
+#: Module.php:423 Module.php:517
 msgid "Source: API"
 msgstr "Fonte: API"
 
-#: Module.php:385 Module.php:426
+#: Module.php:443 Module.php:484
 msgid "View resource"
 msgstr "Visualizza risorsa"
 
-#: Module.php:387
+#: Module.php:445
 msgid "Resource unviewable"
-msgstr ""
+msgstr "Risorsa non visualizzabile"
 
-#: Module.php:390 Module.php:428
+#: Module.php:448 Module.php:486
 msgid "Resource not found"
 msgstr "Risorsa non trovata"
 
-#: Module.php:414
+#: Module.php:472
 #, php-format
 msgid "Persisted a \"%s\" entity"
 msgstr "Una entità \"%s\" resa persistente"
 
-#: Module.php:416
+#: Module.php:474
 #, php-format
 msgid "Updated a \"%s\" entity"
 msgstr "Aggiornato una entità \"%s\""
 
-#: Module.php:418
+#: Module.php:476
 #, php-format
 msgid "Removed a \"%s\" entity"
 msgstr "Rimossa una entità \"%s\""
 
-#: Module.php:420
+#: Module.php:478
 msgid "Source: Doctrine"
 msgstr "Fonte: dottrina"
 
-#: Module.php:453
+#: Module.php:511
 #, php-format
 msgid "Batch created \"%s\" resources"
 msgstr "Azione in blocco ha creato \"%s\" risorse"
 
-#: Module.php:455
+#: Module.php:513
 #, php-format
 msgid "Batch updated \"%s\" resources"
 msgstr "Azione in blocco ha aggiornato \"%s\" risorse"
 
-#: Module.php:457
+#: Module.php:515
 #, php-format
 msgid "Batch deleted \"%s\" resources"
 msgstr "Azione in blocco ha eliminato \"%s\" risorse"
 
-#: Module.php:482
+#: Module.php:540
 #, php-format
 msgid "Inserted a \"%s\" setting"
 msgstr "Inserita una impostazione \"%s\""
 
-#: Module.php:484
+#: Module.php:542
 #, php-format
 msgid "Updated a \"%s\" setting"
 msgstr "Aggiornata una impostazione \"%s\""
 
-#: Module.php:486
+#: Module.php:544
 #, php-format
 msgid "Deleted a \"%s\" setting"
 msgstr "Eliminata una impostazione \"%s\""
 
-#: Module.php:488
+#: Module.php:546
 msgid "Source: Connection"
 msgstr "Fonte: connessione"
 
-#: src/Api/Representation/ActivityLogEventRepresentation.php:96
+#: src/Api/Representation/ActivityLogEventRepresentation.php:105
 msgid "View event data"
 msgstr "Mostra dati sull'evento"
 

@@ -3,13 +3,17 @@
 # This file is distributed under the same license as the PACKAGE package.
 # FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 # 
+# Translators:
+# Matti Lassila <matti.lassila@gmail.com>, 2026
+# 
 #, fuzzy
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-07-07 12:34-0400\n"
+"POT-Creation-Date: 2026-12-22 13:04-0500\n"
 "PO-Revision-Date: 2025-07-07 16:34+0000\n"
+"Last-Translator: Matti Lassila <matti.lassila@gmail.com>, 2026\n"
 "Language-Team: Finnish (Finland) (https://app.transifex.com/omeka/teams/14184/fi_FI/)\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -17,206 +21,213 @@ msgstr ""
 "Language: fi_FI\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: Module.php:45
+#: Module.php:88
 msgid "Delete events before"
-msgstr ""
+msgstr "Poista tapahtumat ennen"
 
-#: Module.php:46
+#: Module.php:89
 msgid ""
 "The events database table may get very large over time. This may eventually "
 "have an impact on the performance of your website. Use this form to reduce "
 "the size of the table by deleting events before a certain date."
 msgstr ""
+"Tapahtumien tietokantataulu voi ajan myötä kasvaa hyvin suureksi. Tämä voi "
+"lopulta vaikuttaa verkkosivustosi suorituskykyyn. Tällä lomakkeella voit "
+"pienentää taulun kokoa poistamalla tiettyä päivämäärää aiemmat tapahtumat."
 
-#: Module.php:47
+#: Module.php:90
 msgid "yyyy-mm-dd"
-msgstr ""
+msgstr "vvvv-kk-pp"
 
-#: Module.php:66
+#: Module.php:109
 #, php-format
 msgid "%s Activity Log events were successfully deleted."
-msgstr ""
+msgstr "%s tapahtumalokin tapahtumaa poistettiin onnistuneesti."
 
-#: Module.php:333
+#: Module.php:381
 msgid "Logged in"
-msgstr ""
+msgstr "Kirjautui sisään"
 
-#: Module.php:347
+#: Module.php:395
 msgid "Logged out"
-msgstr ""
+msgstr "Kirjautui ulos"
 
-#: Module.php:369
+#: Module.php:417
 #, php-format
 msgid "Created a \"%s\" resource"
-msgstr ""
+msgstr "Loi resurssin \"%s\""
 
-#: Module.php:371
+#: Module.php:419
 #, php-format
 msgid "Updated a \"%s\" resource"
-msgstr ""
+msgstr "Päivitti resurssin \"%s\""
 
-#: Module.php:373
+#: Module.php:421
 #, php-format
 msgid "Deleted a \"%s\" resource"
-msgstr ""
+msgstr "Poisti resurssin \"%s\""
 
-#: Module.php:375 Module.php:450
+#: Module.php:423 Module.php:517
 msgid "Source: API"
-msgstr ""
+msgstr "Lähde: API"
 
-#: Module.php:379 Module.php:417
+#: Module.php:443 Module.php:484
 msgid "View resource"
-msgstr ""
+msgstr "Näytä resurssi"
 
-#: Module.php:381 Module.php:419
+#: Module.php:445
+msgid "Resource unviewable"
+msgstr "Resurssia ei voi näyttää"
+
+#: Module.php:448 Module.php:486
 msgid "Resource not found"
-msgstr ""
+msgstr "Resurssia ei löytynyt"
 
-#: Module.php:405
+#: Module.php:472
 #, php-format
 msgid "Persisted a \"%s\" entity"
-msgstr ""
+msgstr "Tallensi entiteetin \"%s\""
 
-#: Module.php:407
+#: Module.php:474
 #, php-format
 msgid "Updated a \"%s\" entity"
-msgstr ""
+msgstr "Päivitti entiteetin \"%s\""
 
-#: Module.php:409
+#: Module.php:476
 #, php-format
 msgid "Removed a \"%s\" entity"
-msgstr ""
+msgstr "Poisti entiteetin \"%s\""
 
-#: Module.php:411
+#: Module.php:478
 msgid "Source: Doctrine"
-msgstr ""
+msgstr "Lähde: Doctrine"
 
-#: Module.php:444
+#: Module.php:511
 #, php-format
 msgid "Batch created \"%s\" resources"
-msgstr ""
+msgstr "Loi eräajona \"%s\" resurssia"
 
-#: Module.php:446
+#: Module.php:513
 #, php-format
 msgid "Batch updated \"%s\" resources"
-msgstr ""
+msgstr "Päivitti eräajona \"%s\" resurssia"
 
-#: Module.php:448
+#: Module.php:515
 #, php-format
 msgid "Batch deleted \"%s\" resources"
-msgstr ""
+msgstr "Poisti eräajona \"%s\" resurssia"
 
-#: Module.php:473
+#: Module.php:540
 #, php-format
 msgid "Inserted a \"%s\" setting"
-msgstr ""
+msgstr "Lisäsi asetuksen \"%s\""
 
-#: Module.php:475
+#: Module.php:542
 #, php-format
 msgid "Updated a \"%s\" setting"
-msgstr ""
+msgstr "Päivitti asetuksen \"%s\""
 
-#: Module.php:477
+#: Module.php:544
 #, php-format
 msgid "Deleted a \"%s\" setting"
-msgstr ""
+msgstr "Poisti asetuksen \"%s\""
 
-#: Module.php:479
+#: Module.php:546
 msgid "Source: Connection"
-msgstr ""
+msgstr "Lähde: Connection"
 
-#: src/Api/Representation/ActivityLogEventRepresentation.php:96
+#: src/Api/Representation/ActivityLogEventRepresentation.php:105
 msgid "View event data"
-msgstr ""
+msgstr "Näytä tapahtuman tiedot"
 
 #: view/activity-log/admin/event/browse.phtml:9
 msgid "Events"
-msgstr ""
+msgstr "Tapahtumat"
 
 #: view/activity-log/admin/event/browse.phtml:9
 msgid "Activity Log"
-msgstr ""
+msgstr "Tapahtumaloki"
 
 #: view/activity-log/admin/event/browse.phtml:22
 msgid "Messages"
-msgstr ""
+msgstr "Viestit"
 
 #: view/activity-log/admin/event/browse.phtml:25
 msgid "IP"
-msgstr ""
+msgstr "IP"
 
 #: view/activity-log/admin/event/browse.phtml:26
 msgid "Event name"
-msgstr ""
+msgstr "Tapahtuman nimi"
 
 #: view/activity-log/admin/event/browse.phtml:70
 msgid "Filter events"
-msgstr ""
+msgstr "Suodata tapahtumia"
 
 #: view/activity-log/admin/event/browse.phtml:76
 msgid "Resource filters"
-msgstr ""
+msgstr "Resurssisuodattimet"
 
 #: view/activity-log/admin/event/browse.phtml:85
 msgid "User filters"
-msgstr ""
+msgstr "Käyttäjäsuodattimet"
 
 #: view/activity-log/admin/event/browse.phtml:95
 msgid "Date filters"
-msgstr ""
+msgstr "Päivämääräsuodattimet"
 
 #: view/activity-log/admin/event/browse.phtml:102
 msgid "Apply filters"
-msgstr ""
+msgstr "Käytä suodattimia"
 
 #: view/activity-log/admin/event/browse.phtml:103
 msgid "Clear filters"
-msgstr ""
+msgstr "Tyhjennä suodattimet"
 
 #: view/activity-log/admin/event/browse.phtml:112
 msgid "No events found."
-msgstr ""
+msgstr "Tapahtumia ei löytynyt."
 
 #: view/activity-log/admin/event/show-data.phtml:4
 msgid "Data"
-msgstr ""
+msgstr "Tiedot"
 
 #: src/Form/EventFilterForm.php:22
 msgid "Enter an ID"
-msgstr ""
+msgstr "Anna ID"
 
 #: src/Form/EventFilterForm.php:30
 msgid "Select an event by name"
-msgstr ""
+msgstr "Valitse tapahtuma nimen perusteella"
 
 #: src/Form/EventFilterForm.php:39
 msgid "Select a resource"
-msgstr ""
+msgstr "Valitse resurssi"
 
 #: src/Form/EventFilterForm.php:50
 msgid "Enter a resource ID"
-msgstr ""
+msgstr "Anna resurssin ID"
 
 #: src/Form/EventFilterForm.php:58
 msgid "Select a user"
-msgstr ""
+msgstr "Valitse käyttäjä"
 
 #: src/Form/EventFilterForm.php:66
 msgid "User role"
-msgstr ""
+msgstr "Käyttäjärooli"
 
 #: src/Form/EventFilterForm.php:67
 msgid "Select a user role"
-msgstr ""
+msgstr "Valitse käyttäjärooli"
 
 #: src/Form/EventFilterForm.php:78
 msgid "Enter an IP"
-msgstr ""
+msgstr "Anna IP"
 
 #: src/Form/EventFilterForm.php:85
 msgid "From"
-msgstr ""
+msgstr "Alkaen"
 
 #: src/Form/EventFilterForm.php:92
 msgid "Before"
-msgstr ""
+msgstr "Ennen"
