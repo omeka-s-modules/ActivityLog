@@ -40,10 +40,10 @@ $this->htmlElement('body')->appendAttribute('class', 'activity-log-events');
                 </ul>
             </td>
             <td class="event-date"><?php echo $loggedEvent->dateTime()->format('Y-m-d<\b\r>H:i:s.v'); ?></td>
-            <td class="event-user"><?php echo $user ? sprintf('%s<br>%s', $user->link($user->name()), $user->role()) : ''; ?></td>
-            <td class="event-ip"><?php echo $loggedEvent->ip(); ?></td>
-            <td class="event-name"><?php echo $loggedEvent->event(); ?></td>
-            <td class="event-resource"><?php echo $loggedEvent->resource(); ?></td>
+            <td class="event-user"><?php echo $user ? sprintf('%s<br>%s', $user->link($user->name()), $this->escapeHtml($user->role())) : ''; ?></td>
+            <td class="event-ip"><?php echo $this->escapeHtml($loggedEvent->ip()); ?></td>
+            <td class="event-name"><?php echo $this->escapeHtml($loggedEvent->event()); ?></td>
+            <td class="event-resource"><?php echo $this->escapeHtml($loggedEvent->resource()); ?></td>
         </tr>
         <?php endforeach; ?>
     </tbody>

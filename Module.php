@@ -2,14 +2,17 @@
 namespace ActivityLog;
 
 use ActivityLog\Entity\ActivityLogEvent;
+use Composer\Semver\Comparator;
 use DateTime;
 use DateTimeZone;
 use Exception;
 use Omeka\Module\AbstractModule;
+use Omeka\Permissions\Acl;
 use Laminas\EventManager\Event;
 use Laminas\EventManager\SharedEventManagerInterface;
 use Laminas\Form\Element;
 use Laminas\Mvc\Controller\AbstractController;
+use Laminas\Mvc\MvcEvent;
 use Laminas\ServiceManager\ServiceLocatorInterface;
 use Laminas\View\Renderer\PhpRenderer;
 
@@ -18,6 +21,22 @@ class Module extends AbstractModule
     public function getConfig()
     {
         return include sprintf('%s/config/module.config.php', __DIR__);
+    }
+
+    public function onBootstrap(MvcEvent $event)
+    {
+        parent::onBootstrap($event);
+
+        // The log is a record of what happened, so nobody may change it
+        // through the API. The admin roles are named because they are
+        // otherwise allowed everything. (Events are still deleted by date on
+        // the module's configuration form.)
+        $acl = $this->getServiceLocator()->get('Omeka\Acl');
+        $acl->deny(
+            [Acl::ROLE_GLOBAL_ADMIN, Acl::ROLE_SITE_ADMIN],
+            'ActivityLog\Api\Adapter\ActivityLogEventAdapter',
+            ['create', 'batch_create', 'update', 'batch_update', 'delete', 'batch_delete']
+        );
     }
 
     public function install(ServiceLocatorInterface $services)
@@ -38,6 +57,29 @@ SQL;
         $conn->exec('SET FOREIGN_KEY_CHECKS=0;');
         $conn->exec('DROP TABLE IF EXISTS activity_log_event;');
         $conn->exec('SET FOREIGN_KEY_CHECKS=1;');
+    }
+
+    public function upgrade($oldVersion, $newVersion, ServiceLocatorInterface $services)
+    {
+        if (Comparator::lessThan($oldVersion, '1.0.2')) {
+            // Earlier versions logged the old and new password hashes when a
+            // user's password changed. Remove them from the events already
+            // logged, keeping the record that the password changed. (A
+            // password set from a link sent by email was logged under the
+            // user's Doctrine proxy class.)
+            $conn = $services->get('Omeka\Connection');
+            $rows = $conn->fetchAllAssociative(
+                'SELECT id, data FROM activity_log_event WHERE event = ? AND resource IN (?, ?) AND data LIKE ?',
+                ['entity.update.post', 'Omeka\Entity\User', 'DoctrineProxies\__CG__\Omeka\Entity\User', '%passwordHash%']
+            );
+            foreach ($rows as $row) {
+                $data = json_decode($row['data']);
+                if (isset($data->entity_changeset->passwordHash)) {
+                    $data->entity_changeset->passwordHash = ['[hidden]', '[hidden]'];
+                    $conn->update('activity_log_event', ['data' => json_encode($data)], ['id' => $row['id']]);
+                }
+            }
+        }
     }
 
     public function getConfigForm(PhpRenderer $view)
@@ -190,8 +232,13 @@ SQL;
                 $eventEntity->setEvent($event->getName());
                 $eventEntity->setResource(get_class($entity));
                 $eventEntity->setResourceIdentifier($entity->getId());
+                $changeset = $args->getObjectManager()->getUnitOfWork()->getEntityChangeSet($entity);
+                if (isset($changeset['passwordHash'])) {
+                    // Record that the password changed, but never the hashes.
+                    $changeset['passwordHash'] = ['[hidden]', '[hidden]'];
+                }
                 $eventEntity->setData([
-                    'entity_changeset' => $args->getObjectManager()->getUnitOfWork()->getEntityChangeSet($entity),
+                    'entity_changeset' => $changeset,
                 ]);
 
                 $activityLog = $this->getServiceLocator()->get('ActivityLog\ActivityLog');
@@ -367,14 +414,14 @@ SQL;
                     $loggedEvent = $event->getParam('loggedEvent');
                     $messages = $event->getParam('messages');
                     if ('api.create.post' === $loggedEvent->event()) {
-                        $messages[] = sprintf($view->translate('Created a "%s" resource'), $loggedEvent->resource());
+                        $messages[] = sprintf($view->translate('Created a "%s" resource'), $view->escapeHtml($loggedEvent->resource()));
                     } elseif ('api.update.post' === $loggedEvent->event()) {
-                        $messages[] = sprintf($view->translate('Updated a "%s" resource'), $loggedEvent->resource());
+                        $messages[] = sprintf($view->translate('Updated a "%s" resource'), $view->escapeHtml($loggedEvent->resource()));
                     } elseif ('api.delete.post' === $loggedEvent->event()) {
-                        $messages[] = sprintf($view->translate('Deleted a "%s" resource'), $loggedEvent->resource());
+                        $messages[] = sprintf($view->translate('Deleted a "%s" resource'), $view->escapeHtml($loggedEvent->resource()));
                     }
                     $messages[] = $view->translate('Source: API');
-                    $messages[] = sprintf($view->translate('ID: %s'), $loggedEvent->resourceId());
+                    $messages[] = sprintf($view->translate('ID: %s'), $view->escapeHtml($loggedEvent->resourceId()));
                     try {
                         $resource = $view->api()->searchOne($loggedEvent->resource(), ['id' => $loggedEvent->resourceId()])->getContent();
                     } catch (Exception $e) {
@@ -422,14 +469,14 @@ SQL;
                     $loggedEvent = $event->getParam('loggedEvent');
                     $messages = $event->getParam('messages');
                     if ('entity.persist.post' === $loggedEvent->event()) {
-                        $messages[] = sprintf($view->translate('Persisted a "%s" entity'), $loggedEvent->resource());
+                        $messages[] = sprintf($view->translate('Persisted a "%s" entity'), $view->escapeHtml($loggedEvent->resource()));
                     } elseif ('entity.update.post' === $loggedEvent->event()) {
-                        $messages[] = sprintf($view->translate('Updated a "%s" entity'), $loggedEvent->resource());
+                        $messages[] = sprintf($view->translate('Updated a "%s" entity'), $view->escapeHtml($loggedEvent->resource()));
                     } elseif ('entity.remove.post' === $loggedEvent->event()) {
-                        $messages[] = sprintf($view->translate('Removed a "%s" entity'), $loggedEvent->resource());
+                        $messages[] = sprintf($view->translate('Removed a "%s" entity'), $view->escapeHtml($loggedEvent->resource()));
                     }
                     $messages[] = $view->translate('Source: Doctrine');
-                    $messages[] = sprintf($view->translate('ID: %s'), $loggedEvent->resourceId());
+                    $messages[] = sprintf($view->translate('ID: %s'), $view->escapeHtml($loggedEvent->resourceId()));
                     // Add message for media entities.
                     if ('Omeka\Entity\Media' === $loggedEvent->resource()) {
                         $resource = $view->api()->searchOne('media', ['id' => $loggedEvent->resourceId()])->getContent();
@@ -461,11 +508,11 @@ SQL;
                     $loggedEvent = $event->getParam('loggedEvent');
                     $messages = $event->getParam('messages');
                     if ('api.batch_create.post' === $loggedEvent->event()) {
-                        $messages[] = sprintf($view->translate('Batch created "%s" resources'), $loggedEvent->resource());
+                        $messages[] = sprintf($view->translate('Batch created "%s" resources'), $view->escapeHtml($loggedEvent->resource()));
                     } elseif ('api.batch_update.post' === $loggedEvent->event()) {
-                        $messages[] = sprintf($view->translate('Batch updated "%s" resources'), $loggedEvent->resource());
+                        $messages[] = sprintf($view->translate('Batch updated "%s" resources'), $view->escapeHtml($loggedEvent->resource()));
                     } elseif ('api.batch_delete.post' === $loggedEvent->event()) {
-                        $messages[] = sprintf($view->translate('Batch deleted "%s" resources'), $loggedEvent->resource());
+                        $messages[] = sprintf($view->translate('Batch deleted "%s" resources'), $view->escapeHtml($loggedEvent->resource()));
                     }
                     $messages[] = $view->translate('Source: API');
                     $event->setParam('messages', $messages);
@@ -490,14 +537,14 @@ SQL;
                     $loggedEvent = $event->getParam('loggedEvent');
                     $messages = $event->getParam('messages');
                     if ('setting.insert' === $loggedEvent->event()) {
-                        $messages[] = sprintf($view->translate('Inserted a "%s" setting'), $loggedEvent->resource());
+                        $messages[] = sprintf($view->translate('Inserted a "%s" setting'), $view->escapeHtml($loggedEvent->resource()));
                     } elseif ('setting.update' === $loggedEvent->event()) {
-                        $messages[] = sprintf($view->translate('Updated a "%s" setting'), $loggedEvent->resource());
+                        $messages[] = sprintf($view->translate('Updated a "%s" setting'), $view->escapeHtml($loggedEvent->resource()));
                     } elseif ('setting.delete' === $loggedEvent->event()) {
-                        $messages[] = sprintf($view->translate('Deleted a "%s" setting'), $loggedEvent->resource());
+                        $messages[] = sprintf($view->translate('Deleted a "%s" setting'), $view->escapeHtml($loggedEvent->resource()));
                     }
                     $messages[] = $view->translate('Source: Connection');
-                    $messages[] = sprintf($view->translate('ID: %s'), $loggedEvent->resourceId());
+                    $messages[] = sprintf($view->translate('ID: %s'), $view->escapeHtml($loggedEvent->resourceId()));
                     $event->setParam('messages', $messages);
                 }
             );

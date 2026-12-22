@@ -81,7 +81,16 @@ class ActivityLogEventRepresentation extends AbstractEntityRepresentation
 
     public function data()
     {
-        return $this->resource->getData();
+        $data = $this->resource->getData();
+        // Omeka keeps the global settings from users who may not open the
+        // settings page, so do not show them a global setting's logged value.
+        if ('setting' === $this->resource() && isset($data['value'])) {
+            $acl = $this->getServiceLocator()->get('Omeka\Acl');
+            if (!$acl->userIsAllowed('Omeka\Controller\Admin\Setting')) {
+                $data['value'] = '[hidden]';
+            }
+        }
+        return $data;
     }
 
     public function messages(PhpRenderer $view)
